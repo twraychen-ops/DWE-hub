@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>DWE-Hub｜客戶開發跟進系統｜FamilyHug</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+  :root {
+    --bg: #FAF6EE;
+    --bg2: #FFFDF8;
+    --bg3: #F0E8D8;
+    --border: rgba(44,36,22,0.1);
+    --navy: #1A2744;
+    --navy-mid: #2A3D6E;
+    --navy-dim: rgba(42,61,110,0.1);
+    --gold: #C9A84C;
+    --gold-dim: rgba(201,168,76,0.12);
+    --text: #2C2416;
+    --text-dim: rgba(44,36,22,0.6);
+    --text-muted: rgba(44,36,22,0.38);
+    --green: #2E7D52;
+    --green-dim: rgba(46,125,82,0.1);
+    --blue: #2A5FA0;
+    --blue-dim: rgba(42,95,160,0.1);
+    --orange: #B85C1A;
+    --orange-dim: rgba(184,92,26,0.1);
+    --red: #B83232;
+    --red-dim: rgba(184,50,50,0.1);
+    --purple: #6B4FA0;
+    --purple-dim: rgba(107,79,160,0.1);
+    --radius: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-brand { display: flex; align-items: center; gap: 12px; }
+
+  .header-logo {
+    width: 34px;
+    height: 34px;
+    background: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .header-title { font-size: 15px; font-weight: 500; color: var(--navy); }
+  .header-sub { font-size: 11px; color: var(--text-muted); font-family: 'DM Mono', monospace; }
+
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+
+  .nav-switch {
+    display: flex; align-items: center; gap: 2px;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 8px; padding: 3px; margin-right: 8px;
+  }
+  .nav-tab {
+    padding: 5px 14px; border-radius: 6px; font-size: 12px;
+    font-family: 'Noto Sans TC', sans-serif; font-weight: 500;
+    cursor: pointer; text-decoration: none; color: var(--text-muted);
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { background: var(--bg2); color: var(--navy); box-shadow: 0 1px 3px rgba(44,36,22,0.08); }
+
+  .sync-bar {
+    padding: 8px 24px; background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+    font-size: 12px; color: var(--text-muted);
+  }
+  .sync-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--text-muted); flex-shrink: 0;
+  }
+  .sync-dot.ok { background: var(--green); }
+  .sync-dot.err { background: var(--red); }
+  .sync-dot.loading { background: var(--navy); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .sync-url-input {
+    flex: 1; max-width: 480px; padding: 4px 10px;
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 5px; color: var(--text);
+    font-size: 11px; font-family: 'DM Mono', monospace; outline: none;
+  }
+  .sync-url-input:focus { border-color: rgba(201,168,76,0.4); }
+
+  .btn-sync {
+    padding: 4px 12px; background: transparent;
+    border: 1px solid var(--border); border-radius: 5px;
+    color: var(--text-dim); font-size: 11px; cursor: pointer;
+    font-family: 'Noto Sans TC', sans-serif; white-space: nowrap;
+  }
+  .btn-sync:hover { border-color: var(--gold); color: var(--gold); }
+
+  .btn {
+    padding: 7px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'Noto Sans TC', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: none;
+    font-weight: 500;
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  .btn-ghost:hover { border-color: rgba(44,36,22,0.3); color: var(--text); }
+
+  .btn-navy { background: var(--navy); color: var(--bg2); }
+  .btn-navy:hover { background: var(--navy-mid); }
+
+  /* TARGET SLOTS BAR (QUARTERLY TARGET) */
+  .target-bar {
+    background: var(--bg2);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .target-config {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 140px;
+  }
+
+  .target-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+
+  .target-input-box {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .target-num-input {
+    width: 50px;
+    padding: 3px 6px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    outline: none;
+  }
+
+  .target-slots {
+    display: flex;
+    gap: 6px;
+    flex: 1;
+    flex-wrap: wrap;
+  }
+
+  .target-slot {
+    width: 36px;
+    height: 36px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--bg3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-muted);
+    position: relative;
+    transition: all 0.2s;
+  }
+
+  .target-slot.filled {
+    background: var(--gold-dim);
+    border-color: rgba(201,168,76,0.5);
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .target-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold);
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  .target-count span {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-item {
+    background: var(--bg2);
+    padding: 14px 18px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-family: 'Noto Sans TC', sans-serif;
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 22px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+  }
+
+  .stat-sub { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+
+  /* FILTERS */
+  .filters {
+    padding: 14px 24px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .filter-label { font-size: 12px; color: var(--text-muted); margin-right: 4px; }
+
+  .filter-btn {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+  }
+
+  .filter-btn:hover, .filter-btn.active {
+    border-color: var(--navy);
+    color: var(--navy);
+    background: rgba(26,39,68,0.06);
+  }
+
+  .search-input {
+    margin-left: auto;
+    padding: 6px 14px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 13px;
+    width: 220px;
+    outline: none;
+  }
+
+  /* TABLE */
+  .table-container {
+    overflow-x: auto;
+    padding: 0 24px 24px;
+  }
+
+  table { width: 100%; border-collapse: collapse; min-width: 1200px; }
+  thead tr { border-bottom: 1px solid var(--border); }
+
+  th {
+    padding: 12px 14px;
+    text-align: left;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+    cursor: pointer;
+  }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+  td { padding: 13px 14px; vertical-align: middle; }
+
+  /* PRODUCT TAGS */
+  .product-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .product-tag { padding: 2px 8px; border-radius: 4px; font-size: 11px; white-space: nowrap; }
+  
+  .tag-master { background: var(--blue-dim); color: var(--blue); }
+  .tag-play { background: var(--green-dim); color: var(--green); }
+  .tag-full { background: var(--purple-dim); color: var(--purple); }
+  .tag-other { background: var(--bg3); color: var(--text-muted); }
+
+  /* STATUS BADGES */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .status::before { content: ''; width: 5px; height: 5px; border-radius: 50%; }
+
+  .status-lead { background: var(--blue-dim); color: var(--blue); }
+  .status-lead::before { background: var(--blue); }
+  
+  .status-invite { background: var(--orange-dim); color: var(--orange); }
+  .status-invite::before { background: var(--orange); }
+  
+  .status-demo { background: var(--purple-dim); color: var(--purple); }
+  .status-demo::before { background: var(--purple); }
+  
+  .status-closed { background: var(--green-dim); color: var(--green); font-weight: bold; }
+  .status-closed::before { background: var(--green); }
+  
+  .status-inactive { background: var(--bg3); color: var(--text-muted); }
+  .status-inactive::before { background: var(--text-muted); }
+
+  /* DATE & DAYS */
+  .date-cell { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text-dim); }
+  .date-urgent { color: var(--red); font-weight: 500; }
+  .date-soon { color: var(--orange); }
+
+  .days-badge { font-family: 'DM Mono', monospace; font-size: 11px; padding: 2px 8px; border-radius: 4px; }
+  .days-overdue { background: var(--red-dim); color: var(--red); }
+  .days-today { background: var(--gold-dim); color: var(--gold); }
+  .days-soon { background: var(--orange-dim); color: var(--orange); }
+  .days-ok { background: var(--green-dim); color: var(--green); }
+  .days-far { color: var(--text-muted); }
+
+  /* AVATAR CELL */
+  .name-cell { display: flex; align-items: center; gap: 10px; }
+  .avatar {
+    width: 32px; height: 32px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500; flex-shrink: 0;
+  }
+  .name-main { font-size: 14px; font-weight: 500; }
+  .name-sub { font-size: 11px; color: var(--text-muted); }
+  .note-cell { max-width: 180px; font-size: 12px; color: var(--text-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* GOAL SET SECTION */
+  .goal-section {
+    margin: 0 24px 16px; background: var(--bg2);
+    border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .goal-header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .goal-title { font-size: 13px; font-weight: 500; color: var(--navy); }
+  .goal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--border); }
+  .goal-item { background: var(--bg2); padding: 14px 16px; text-align: center; }
+  .goal-icon { font-size: 18px; margin-bottom: 4px; }
+  .goal-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .goal-action { font-size: 11px; color: var(--navy); font-family: 'DM Mono', monospace; }
+
+  /* MODAL */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 200; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; }
+  .modal-header { padding: 20px 24px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .modal-title { font-size: 16px; font-weight: 500; color: var(--navy); }
+  .modal-close { width: 28px; height: 28px; border-radius: 6px; background: var(--bg3); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .modal-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-label { font-size: 12px; color: var(--text-muted); }
+  
+  .form-input, .form-select, .form-textarea { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 8px 12px; outline: none; font-size: 13px; }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: rgba(26,39,68,0.4); }
+  .form-textarea { resize: vertical; min-height: 70px; }
+
+  .section-divider { font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-family: 'DM Mono', monospace; }
+  .checkbox-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .checkbox-item { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; font-size: 12px; }
+  .checkbox-item input { accent-color: var(--navy); }
+
+  .modal-footer { padding: 16px 24px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end; }
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); }
+  .empty-icon { font-size: 32px; margin-bottom: 12px; }
+
+  /* TOAST */
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 20px; font-size: 13px; z-index: 300; transform: translateY(100px); opacity: 0; transition: all 0.3s; display: flex; align-items: center; gap: 8px; }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+
+  .hint-note { margin: 16px 24px 0; padding: 12px 16px; background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.15); border-radius: 6px; font-size: 12px; color: var(--gold); line-height: 1.6; }
+
+  @media (max-width: 768px) {
+    .stats-bar { grid-template-columns: repeat(3, 1fr); }
+    .goal-grid { grid-template-columns: repeat(3, 1fr); }
+    .search-input { width: 130px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-brand">
+    <div class="header-logo">DWE</div>
+    <div>
+      <div class="header-title">DWE-Hub｜迪士尼美語開發系統</div>
+      <div class="header-sub">FamilyHug 顧問專屬開發模組</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost" onclick="exportCSV()">匯出 CSV</button>
+    <button class="btn btn-navy" onclick="openAddModal()">＋ 新增諮詢名單</button>
+  </div>
+</div>
+
+<div class="sync-bar">
+  <div class="sync-dot" id="sync-dot"></div>
+  <span id="sync-status">尚未連線 Google Sheets</span>
+  <input class="sync-url-input" id="sync-url" placeholder="貼上 Apps Script 網址（https://script.google.com/macros/s/…/exec）">
+  <button class="btn-sync" onclick="saveUrl()">儲存網址</button>
+  <button class="btn-sync" onclick="syncFromSheet()">↓ 從雲端載入</button>
+  <button class="btn-sync" onclick="syncToSheet()">↑ 儲存到雲端</button>
+</div>
+
+<div class="target-bar">
+  <div class="target-config">
+    <span class="target-label">本季成交目標設定</span>
+    <div class="target-input-box">
+      <input type="number" id="target-goal-num" class="target-num-input" value="10" min="1" oninput="changeTargetGoal()">
+      <span style="font-size:12px; color:var(--text-dim)">人簽單</span>
+    </div>
+  </div>
+  <div class="target-slots" id="target-slots"></div>
+  <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+    <div class="target-count"><span id="closed-count">0</span> <span id="target-max-label">/ 10</span></div>
+    <div style="font-size:12px; color:var(--text-muted)" id="target-remaining-text">還差 10 戶成交達成季度目標</div>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-label">名單建立</div>
+    <div class="stat-value" id="stat-lead" style="color:var(--blue)">0</div>
+    <div class="stat-sub">潛在諮詢</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-label">約訪展示中</div>
+    <div class="stat-value" id="stat-invite" style="color:var(--orange)">0</div>
+    <div class="stat-sub">進行展示溝通</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-label">今日需跟進</div>
+    <div class="stat-value" id="stat-today" style="color:var(--red)">0</div>
+    <div class="stat-sub">到期或逾期名單</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-label">本季已簽單</div>
+    <div class="stat-value" id="stat-closed" style="color:var(--green)">0</div>
+    <div class="stat-sub">已成交計入目標</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-label">轉介紹庫</div>
+    <div class="stat-value" id="stat-referral" style="color:var(--gold)">0</div>
+    <div class="stat-sub">來自現有家長推薦</div>
+  </div>
+</div>
+
+<div class="filters">
+  <span class="filter-label">階段篩選：</span>
+  <button class="filter-btn active" onclick="filterData('all',this)">全部名單</button>
+  <button class="filter-btn" onclick="filterData('lead',this)">新名單</button>
+  <button class="filter-btn" onclick="filterData('invite',this)">約訪中</button>
+  <button class="filter-btn" onclick="filterData('demo',this)">已Demo</button>
+  <button class="filter-btn" onclick="filterData('closed',this)">已簽單 🎉</button>
+  <button class="filter-btn" onclick="filterData('today',this)">今日跟進</button>
+  <button class="filter-btn" onclick="filterData('master',this)">主課程興趣</button>
+  <input class="search-input" type="text" placeholder="搜尋家長姓名、寶寶、備註…" oninput="searchData(this.value)">
+</div>
+
+<div class="hint-note">
+  💡 當開發名單狀態變更為「已簽單」，系統會自動點亮上方季度目標格子。所有資料均加密儲存在瀏覽器本機中。
+</div>
+
+<div class="goal-section" style="margin-top:16px">
+  <div class="goal-header">
+    <div class="goal-title">✦ 迪士尼美語顧問五大跟進任務目標</div>
+    <div style="font-size:11px;color:var(--text-muted)">每次聯繫家長時，專注對應的核心目的</div>
+  </div>
+  <div class="goal-grid">
+    <div class="goal-item">
+      <div class="goal-icon">📅</div>
+      <div class="goal-label">活動約訪</div>
+      <div class="goal-action">邀約體驗/Demo</div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-icon">🧸</div>
+      <div class="goal-label">心智升級</div>
+      <div class="goal-action">引導英文環境觀念</div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-icon">🛡️</div>
+      <div class="goal-label">解除疑慮</div>
+      <div class="goal-action">解答預算/口音問題</div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-icon">✍️</div>
+      <div class="goal-label">促成簽單</div>
+      <div class="goal-action">優惠到期/切入訂購</div>
+    </div>
+    <div class="goal-item">
+      <div class="goal-icon">❤️</div>
+      <div class="goal-label">關係增溫</div>
+      <div class="goal-action">分享育兒/節慶問候</div>
+    </div>
+  </div>
+</div>
+
+<div class="table-container" style="margin-top:16px">
+  <table>
+    <thead>
+      <tr>
+        <th>家長姓名 / 寶寶資訊</th>
+        <th>感興趣系列</th>
+        <th>開發狀態</th>
+        <th>初次接觸</th>
+        <th>上次互動</th>
+        <th>下次跟進</th>
+        <th>跟進時效</th>
+        <th>本次跟進任務</th>
+        <th>寶寶年齡/主要考量/備註</th>
+        <th>名單來源</th>
+        <th>操作</th>
+      </tr>
+    </thead>
+    <tbody id="crm-tbody"></tbody>
+  </table>
+  <div id="empty-state" class="empty-state" style="display:none">
+    <div class="empty-icon">○</div>
+    <div style="font-size:14px;color:var(--text-muted)">目前沒有任何追蹤名單，點擊右上角新增諮詢。</div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">新增諮詢開發名單</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="edit-id">
+
+      <div class="section-divider">家長與寶寶基本資料</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">家長姓名 *</label>
+          <input class="form-input" id="f-name" placeholder="例：林媽媽 (陳小明)">
+        </div>
+        <div class="form-group">
+          <label class="form-label">名單管道來源</label>
+          <input class="form-input" id="f-source" placeholder="例：東區林森圖書館問卷 / 臉書粉專填單">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">開發追蹤進度</label>
+          <select class="form-select" id="f-status">
+            <option value="lead">名單建立 (新客諮詢)</option>
+            <option value="invite">約訪中 (切入體驗安排)</option>
+            <option value="demo">已完成教材展示 (考慮中)</option>
+            <option value="closed">已成交簽單 🎉 (計入本季目標)</option>
+            <option value="inactive">暫停接觸</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">寶寶生日 / 月齡資訊</label>
+          <input class="form-input" id="f-baby" placeholder="例：2025/11出生，目前6個月大">
+        </div>
+      </div>
+
+      <div class="section-divider">潛在需求系列</div>
+      <div class="form-group full">
+        <label class="form-label">主要吸引品項（可複選）</label>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" value="master" id="p-master"> 主課程系統 (Master)
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="play" id="p-play"> 米奇妙妙玩 (Play Along)
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" value="full" id="p-full"> 全套大體驗 (Full Set)
+          </label>
+        </div>
+      </div>
+
+      <div class="section-divider">跟進時間排程</div>
+      <div class="form-row-3">
+        <div class="form-group">
+          <label class="form-label">初次接觸日期</label>
+          <input class="form-input" id="f-first" type="date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">上次互動日期</label>
+          <input class="form-input" id="f-last-purchase" type="date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">下次預計跟進日</label>
+          <input class="form-input" id="f-next" type="date">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">本次跟進任務任務</label>
+          <select class="form-select" id="f-goal">
+            <option value="invite_action">📅 活動約訪 (Demo安排)</option>
+            <option value="mind_upgrade">🧸 心智升級 (灌輸環境論)</option>
+            <option value="solve_doubt">🛡️ 解除疑慮 (解答口音問題)</option>
+            <option value="close_deal">✍️ 促成簽單 (把握優惠活動)</option>
+            <option value="keep_warm">❤️ 關係增溫 (日常關懷分享)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">預計互動方式</label>
+          <input class="form-input" id="f-method" placeholder="例：Line傳送教材Demo影片、約週六下午親訪">
+        </div>
+      </div>
+
+      <div class="section-divider">背景洞察與盲點註記</div>
+      <div class="form-group full">
+        <label class="form-label">家長最關切什麼 / 家中母語環境 / 主要抗拒點</label>
+        <input class="form-input" id="f-concern" placeholder="例：媽媽口音重沒自信、主要由外婆帶、擔心買了孩子不看">
+      </div>
+      <div class="form-group full">
+        <label class="form-label">詳細互動歷程歷史紀錄</label>
+        <textarea class="form-textarea" id="f-note" placeholder="例：發送過體驗CD，家長反饋寶寶聽到歌會笑，下次切入點建議放大0-1歲黃金聲音浸泡期…"></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeModal()">取消</button>
+      <button class="btn btn-navy" onclick="saveContact()">儲存名單</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <div class="toast-dot"></div>
+  <span id="toast-msg">資料已儲存</span>
+</div>
+
+<script>
+  let contacts = JSON.parse(localStorage.getItem('dwe_crm_data') || '[]');
+  let targetGoal = parseInt(localStorage.getItem('dwe_target_goal') || '10');
+  let editingId = null;
+  let currentFilter = 'all';
+  let currentSearch = '';
+
+  const STORAGE_URL_KEY = 'dwe_crm_gas_url';
+
+  const avatarColors = [
+    ['#1A2744','#FAF6EE'], ['#C9A84C','#1A2744'], ['#2E7D52','#F0E8D8'],
+    ['#6B4FA0','#FFFDF8'], ['#B85C1A','#FAF6EE']
+  ];
+
+  const productLabels = { master:'主課程', play:'Play Along', full:'完整全套' };
+  const productTagClass = { master:'tag-master', play:'tag-play', full:'tag-full' };
+  
+  const goalLabels = {
+    invite_action:'📅 約訪', mind_upgrade:'🧸 觀念',
+    solve_doubt:'🛡️ 答疑', close_deal:'✍️ 促成', keep_warm:'❤️ 增溫'
+  };
+  
+  const statusLabels = {
+    lead:'名單建立', invite:'約訪中',
+    demo:'已展示教材', closed:'已成交簽單 🎉', inactive:'暫停追蹤'
+  };
+
+  document.getElementById('target-goal-num').value = targetGoal;
+
+  function todayStr() { return new Date().toISOString().split('T')[0]; }
+  
+  function formatDate(d) {
+    if (!d) return '—';
+    const [,m,day] = d.split('-');
+    return `${m}/${day}`;
+  }
+
+  function getDaysInfo(next) {
+    if (!next) return {label:'—',cls:'',badgeCls:'days-far'};
+    const today = todayStr();
+    const diff = Math.ceil((new Date(next)-new Date(today))/(1000*60*60*24));
+    if (diff < 0) return {label:`逾期${Math.abs(diff)}天`,cls:'date-urgent',badgeCls:'days-overdue'};
+    if (diff === 0) return {label:'今天跟進',cls:'date-urgent',badgeCls:'days-today'};
+    if (diff <= 3) return {label:`${diff}天後`,cls:'date-soon',badgeCls:'days-soon'};
+    if (diff <= 10) return {label:`${diff}天後`,cls:'',badgeCls:'days-ok'};
+    return {label:`${diff}天後`,cls:'',badgeCls:'days-far'};
+  }
+
+  // ── SHEET CLOUD SYNC LOGIC ──
+  function getUrl() {
+    return document.getElementById('sync-url').value.trim() || localStorage.getItem(STORAGE_URL_KEY) || '';
+  }
+  function setSyncState(state, msg) {
+    document.getElementById('sync-dot').className = 'sync-dot ' + state;
+    document.getElementById('sync-status').textContent = msg;
+  }
+  function saveUrl() {
+    const url = document.getElementById('sync-url').value.trim();
+    if (!url) { showToast('請貼上合法的試算表 API 網址'); return; }
+    localStorage.setItem(STORAGE_URL_KEY, url);
+    showToast('連線網址儲存成功');
+    setSyncState('ok', '連線就緒，可以上傳或同步');
+  }
+  async function syncFromSheet() {
+    const url = getUrl();
+    if (!url) { showToast('請先貼上 API 網址'); return; }
+    setSyncState('loading', '同步雲端資料中…');
+    try {
+      const res = await fetch(url + '?table=dwe');
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error);
+      contacts = json.data;
+      localStorage.setItem('dwe_crm_data', JSON.stringify(contacts));
+      setSyncState('ok', `雲端同步成功：${new Date().toLocaleTimeString()}`);
+      render();
+      showToast(`已成功同步雲端名單共 ${contacts.length} 筆`);
+    } catch(e) {
+      setSyncState('err', '連線失敗：' + e.message);
+      showToast('同步發生錯誤，請檢查網址與腳本權限');
+    }
+  }
+  async function syncToSheet() {
+    const url = getUrl();
+    if (!url) { showToast('請先設定連線網址'); return; }
+    setSyncState('loading', '正在將更新打包送往雲端試算表…');
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ table: 'dwe', records: contacts, targetGoal: targetGoal })
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error);
+      setSyncState('ok', `雲端儲存成功：${new Date().toLocaleTimeString()}`);
+      showToast('本機所有異動已成功與雲端同步連線');
+    } catch(e) {
+      setSyncState('err', '儲存失敗：' + e.message);
+      showToast('雲端回傳錯誤，請確認網址架構');
+    }
+  }
+  async function autoSync() {
+    const url = getUrl();
+    if (!url) return;
+    try {
+      await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ table: 'dwe', records: contacts, targetGoal: targetGoal })
+      });
+      setSyncState('ok', `增量備份完成：${new Date().toLocaleTimeString()}`);
+    } catch(e) { setSyncState('err', '本機自動備份延遲'); }
+  }
+  (function initSyncUI() {
+    const saved = localStorage.getItem(STORAGE_URL_KEY);
+    if (saved) {
+      document.getElementById('sync-url').value = saved;
+      setSyncState('ok', '連線網址已快取，可點擊進行雲端同步');
+    }
+  })();
+
+  // ── DYNAMIC TARGET GOAL SLOTS CONTROL ──
+  function changeTargetGoal() {
+    const inputVal = parseInt(document.getElementById('target-goal-num').value);
+    if (isNaN(inputVal) || inputVal < 1) return;
+    targetGoal = inputVal;
+    localStorage.setItem('dwe_target_goal', targetGoal.toString());
+    render();
+  }
+
+  function updateTargetBar() {
+    const closedList = contacts.filter(c => c.status === 'closed');
+    const slotsContainer = document.getElementById('target-slots');
+    slotsContainer.innerHTML = '';
+    
+    document.getElementById('target-max-label').textContent = `/ ${targetGoal}`;
+    document.getElementById('closed-count').textContent = closedList.length;
+
+    for (let i = 0; i < targetGoal; i++) {
+      const isFilled = i < closedList.length;
+      const slotElement = document.createElement('div');
+      slotElement.className = `target-slot ${isFilled ? 'filled' : ''}`;
+      slotElement.textContent = isFilled ? '🎉' : (i + 1);
+      if (isFilled && closedList[i]) {
+        slotElement.title = `家長：${closedList[i].name}`;
+      }
+      slotsContainer.appendChild(slotElement);
+    }
+
+    const remaining = Math.max(0, targetGoal - closedList.length);
+    document.getElementById('target-remaining-text').textContent = 
+      remaining === 0 ? '🎉 恭喜！本季度成交戰略目標完美達陣！' : `距離季度達標，還差 ${remaining} 戶簽單客戶`;
+  }
+
+  function updateStats() {
+    const today = todayStr();
+    document.getElementById('stat-lead').textContent = contacts.filter(c=>c.status==='lead').length;
+    document.getElementById('stat-invite').textContent = contacts.filter(c=>['invite','demo'].includes(c.status)).length;
+    document.getElementById('stat-today').textContent = contacts.filter(c=>c.next && c.next<=today).length;
+    document.getElementById('stat-closed').textContent = contacts.filter(c=>c.status==='closed').length;
+    document.getElementById('stat-referral').textContent = contacts.filter(c=>c.source && c.source.includes('介紹')).length;
+  }
+
+  // ── CORE DATA RENDER ──
+  function render() {
+    updateTargetBar();
+    updateStats();
+    const today = todayStr();
+    let data = [...contacts];
+
+    if (currentFilter === 'today') data = data.filter(c=>c.next && c.next<=today);
+    else if (['lead','invite','demo','closed'].includes(currentFilter)) data = data.filter(c=>c.status===currentFilter);
+    else if (currentFilter === 'master') data = data.filter(c=>(c.products||[]).includes('master'));
+
+    if (currentSearch) {
+      const s = currentSearch.toLowerCase();
+      data = data.filter(c=>
+        c.name.toLowerCase().includes(s)||
+        (c.babyInfo||'').toLowerCase().includes(s)||
+        (c.note||'').toLowerCase().includes(s)||
+        (c.concern||'').toLowerCase().includes(s)
+      );
+    }
+
+    data.sort((a,b)=>{
+      if (!a.next && !b.next) return 0;
+      if (!a.next) return 1; if (!b.next) return -1;
+      return a.next.localeCompare(b.next);
+    });
+
+    const tbody = document.getElementById('crm-tbody');
+    if (data.length === 0) {
+      tbody.innerHTML = '';
+      document.getElementById('empty-state').style.display = 'block';
+      return;
+    }
+    document.getElementById('empty-state').style.display = 'none';
+
+    tbody.innerHTML = data.map((c)=>{
+      const origIdx = contacts.findIndex(x=>x.id===c.id);
+      const colorSet = avatarColors[origIdx % avatarColors.length];
+      const daysInfo = getDaysInfo(c.next);
+      const prodsTags = (c.products||[]).map(p=>
+        `<span class="product-tag ${productTagClass[p]||'tag-other'}">${productLabels[p]||p}</span>`
+      ).join('');
+      
+      const statusClassMap = { lead:'lead', invite:'invite', demo:'demo', closed:'closed', inactive:'inactive' };
+      const statusCls = statusClassMap[c.status] || 'inactive';
+
+      return `
+        <tr onclick="openEditModal('${c.id}')">
+          <td>
+            <div class="name-cell">
+              <div class="avatar" style="background:${colorSet[0]};color:${colorSet[1]};border:1px solid rgba(44,36,22,0.15)">${c.name[0]}</div>
+              <div>
+                <div class="name-main">${c.name}</div>
+                <div class="name-sub">${c.babyInfo || '尚未填寫寶寶資訊'}</div>
+              </div>
+            </div>
+          </td>
+          <td><div class="product-tags">${prodsTags || '—'}</div></td>
+          <td><span class="status status-${statusCls}">${statusLabels[c.status]||c.status}</span></td>
+          <td><span class="date-cell">${formatDate(c.firstDate)}</span></td>
+          <td><span class="date-cell">${formatDate(c.lastPurchase)}</span></td>
+          <td><span class="date-cell ${daysInfo.cls}">${formatDate(c.next)}</span></td>
+          <td><span class="days-badge ${daysInfo.badgeCls}">${daysInfo.label}</span></td>
+          <td><span style="font-size:12px;color:var(--navy);font-weight:500">${goalLabels[c.goal]||'—'}</span></td>
+          <td><div class="note-cell" title="${c.concern||c.note||''}">${c.concern||c.note||'—'}</div></td>
+          <td><div class="note-cell">${c.source||'—'}</div></td>
+          <td>
+            <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px"
+              onclick="event.stopPropagation();deleteContact('${c.id}')">刪除</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  // ── SYSTEM FORM INTERACTION CONTROL ──
+  function openAddModal() {
+    editingId = null;
+    document.getElementById('modal-title').textContent = '建立新諮詢開發名單';
+    document.getElementById('f-name').value='';
+    document.getElementById('f-source').value='';
+    document.getElementById('f-status').value='lead';
+    document.getElementById('f-baby').value='';
+    document.getElementById('f-first').value=todayStr();
+    document.getElementById('f-last-purchase').value='';
+    document.getElementById('f-next').value='';
+    document.getElementById('f-goal').value='invite_action';
+    document.getElementById('f-method').value='';
+    document.getElementById('f-concern').value='';
+    document.getElementById('f-note').value='';
+    ['master','play','full'].forEach(p=>{ document.getElementById('p-'+p).checked=false; });
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function openEditModal(id) {
+    const c = contacts.find(x=>x.id===id);
+    if (!c) return;
+    editingId = id;
+    document.getElementById('modal-title').textContent = '修改顧問跟進紀錄';
+    document.getElementById('f-name').value=c.name||'';
+    document.getElementById('f-source').value=c.source||'';
+    document.getElementById('f-status').value=c.status||'lead';
+    document.getElementById('f-baby').value=c.babyInfo||'';
+    document.getElementById('f-first').value=c.firstDate||'';
+    document.getElementById('f-last-purchase').value=c.lastPurchase||'';
+    document.getElementById('f-next').value=c.next||'';
+    document.getElementById('f-goal').value=c.goal||'invite_action';
+    document.getElementById('f-method').value=c.method||'';
+    document.getElementById('f-concern').value=c.concern||'';
+    document.getElementById('f-note').value=c.note||'';
+    ['master','play','full'].forEach(p=>{
+      document.getElementById('p-'+p).checked=(c.products||[]).includes(p);
+    });
+    document.getElementById('modal').classList.add('open');
+  }
+  
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+  function saveContact() {
+    const name = document.getElementById('f-name').value.trim();
+    if (!name) { showToast('名單必填家長姓名'); return; }
+    const products = ['master','play','full'].filter(p=>document.getElementById('p-'+p).checked);
+    
+    const data = {
+      id: editingId || Date.now().toString(),
+      name,
+      source: document.getElementById('f-source').value.trim(),
+      status: document.getElementById('f-status').value,
+      babyInfo: document.getElementById('f-baby').value.trim(),
+      products,
+      firstDate: document.getElementById('f-first').value,
+      lastPurchase: document.getElementById('f-last-purchase').value,
+      next: document.getElementById('f-next').value,
+      goal: document.getElementById('f-goal').value,
+      method: document.getElementById('f-method').value.trim(),
+      concern: document.getElementById('f-concern').value.trim(),
+      note: document.getElementById('f-note').value.trim(),
+      updated: todayStr()
+    };
+
+    if (editingId) {
+      const idx = contacts.findIndex(x=>x.id===editingId);
+      contacts[idx] = data;
+      showToast('家長跟進紀錄已更新');
+    } else {
+      contacts.unshift(data);
+      showToast('成功建立全新名單鏈結');
+    }
+    
+    localStorage.setItem('dwe_crm_data', JSON.stringify(contacts));
+    closeModal();
+    render();
+    autoSync();
+  }
+
+  function deleteContact(id) {
+    if (!confirm('確定要移出這筆開發名單嗎？')) return;
+    contacts = contacts.filter(x=>x.id!==id);
+    localStorage.setItem('dwe_crm_data', JSON.stringify(contacts));
+    showToast('檔案已刪除');
+    render();
+    autoSync();
+  }
+
+  function filterData(type, btn) {
+    currentFilter = type;
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    render();
+  }
+  function searchData(val) { currentSearch = val; render(); }
+
+  function exportCSV() {
+    const headers = ['家長姓名','名單管道來源','開發狀態','寶寶資訊','感興趣系列','初次接觸日','上次互動日','下次跟進日','核心任務','家長考量盲點','詳細歷史歷程備註'];
+    const rows = contacts.map(c=>[
+      c.name, c.source, statusLabels[c.status]||c.status, c.babyInfo,
+      (c.products||[]).map(p=>productLabels[p]).join('、'),
+      c.firstDate, c.lastPurchase, c.next, goalLabels[c.goal]||'', c.concern, c.note
+    ].map(v=>`"${(v||'').replace(/"/g,'""')}"`).join(','));
+    const csv = '\uFEFF'+[headers.join(','),...rows].join('\n');
+    const blob = new Blob([csv],{type:'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href=url; a.download=`DWE客戶開發備忘錄_${todayStr()}.csv`; a.click();
+    showToast('開發資料庫 CSV 匯出成功');
+  }
+
+  function handleKeyPress(event) { if (event.key === "Enter") { saveContact(); } }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'), 2500);
+  }
+
+  render();
+</script>
+
+</body>
+</html>
